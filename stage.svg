@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 950">
+<defs>
+<radialGradient id="air"><stop stop-color="#21428b"/><stop offset=".62" stop-color="#101f49"/><stop offset="1" stop-color="#040c25"/></radialGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#6fcfff" stop-opacity=".28"/><stop offset="1" stop-color="#6289ff" stop-opacity="0"/></linearGradient>
+<pattern id="led" width="26" height="18" patternUnits="userSpaceOnUse"><circle cx="8" cy="7" r="1.6" fill="#658dd6"/><circle cx="20" cy="15" r="1" fill="#73b5ff"/></pattern>
+<g id="wing">
+<path d="M0 68Q200 246 800 237M0 50Q200 226 800 211M0 402Q310 510 800 481M0 427Q310 532 800 501M0 676Q468 601 800 646" stroke="#5681ed" stroke-width="3" fill="none" opacity=".35"/>
+<path d="M0 451Q300 542 800 516V630Q300 620 0 651Z" fill="url(#led)" opacity=".45"/>
+<path d="M113 150 L140 160 L687 724 H418ZM400 215L440 218L863 733H475Z" fill="url(#beam)"/>
+<path d="M0 19Q200 192 800 185" fill="none" stroke="#7acbff" opacity=".5" stroke-width="8" stroke-dasharray="3 19"/>
+</g></defs>
+<rect width="1600" height="950" fill="url(#air)"/><use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(1600) scale(-1 1)"/>
+<g stroke="#4770db" fill="none" opacity=".36"><ellipse cx="800" cy="822" rx="758" ry="132" stroke-width="5"/><ellipse cx="800" cy="822" rx="695" ry="111"/><ellipse cx="800" cy="822" rx="600" ry="95" stroke-width="3"/><ellipse cx="800" cy="822" rx="550" ry="85" stroke-dasharray="2 14" stroke-width="6"/></g></svg>
