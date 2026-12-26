@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: billionaire-multiplayer
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 60 multiplayer.render_app:app
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      # Add MONGODB_URI in Render Environment after allowing the service's
+      # outbound IP ranges in Atlas. Never store its value in this file.

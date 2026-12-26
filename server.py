@@ -11,15 +11,24 @@ players={}; matches={}; lock=threading.Lock(); now=time.monotonic
 import sqlite3, os, re
 DB=os.environ.get('BILLIONAIRE_DB',str(Path(__file__).with_name('rankings.sqlite3')))
 BASIC=('50','poll','friend','expert')
-def database():
-    db=sqlite3.connect(DB)
-    db.executescript("""
-    CREATE TABLE IF NOT EXISTS totals(player TEXT PRIMARY KEY,alias TEXT UNIQUE,points INTEGER DEFAULT 0);
+from contextlib import contextmanager
+store = None  # Render sets this to MongoStore. Local development uses SQLite.
+SCHEMA = """
+    CREATE TABLE IF NOT EXISTS totals(player TEXT PRIMARY KEY,alias TEXT UNIQUE,points BIGINT DEFAULT 0);
     CREATE TABLE IF NOT EXISTS names(player TEXT PRIMARY KEY,nickname TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS receipts(match TEXT PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS consumed(ticket TEXT PRIMARY KEY);
-    """)
-    return db
+"""
+
+@contextmanager
+def database():
+    db = sqlite3.connect(DB)
+    try:
+        db.executescript(SCHEMA)
+        with db:
+            yield db
+    finally:
+        db.close()
 
 def identity(d):
     key=d.get('player')
@@ -30,24 +39,31 @@ def sync_name(d):
     raw=d.get('playerName')
     if not key or not isinstance(raw,str):return
     name=''.join(c for c in raw if c.isprintable()).strip()[:40] or 'Player'
+    if store is not None:
+        store.rename(key,name)
+        return name
     with database() as db:
-        db.execute('INSERT INTO names VALUES (?,?) ON CONFLICT(player) DO UPDATE SET nickname=excluded.nickname WHERE nickname<>excluded.nickname',(key,name))
+        db.execute('INSERT INTO names VALUES (?,?) ON CONFLICT(player) DO UPDATE SET nickname=excluded.nickname WHERE names.nickname<>excluded.nickname',(key,name))
     return name
 
 def record(m,w):
     keys=[players[p].get('player') if p else None for p in m['ids']]
     if not any(keys): return
+    if store is not None:
+        return store.record(m['id'],keys,w,sum(m['scores']))
     with database() as db:
-        if not db.execute('INSERT OR IGNORE INTO receipts VALUES (?)',(m['id'],)).rowcount:return
+        if not db.execute('INSERT INTO receipts VALUES (?) ON CONFLICT DO NOTHING',(m['id'],)).rowcount:return
         for i,key in enumerate(keys):
             if key:
-                db.execute('INSERT OR IGNORE INTO totals(player,alias) VALUES (?,?)',(key,'Player '+secrets.token_hex(4).upper()))
+                db.execute('INSERT INTO totals(player,alias) VALUES (?,?) ON CONFLICT DO NOTHING',(key,'Player '+secrets.token_hex(4).upper()))
                 if i==w:db.execute('UPDATE totals SET points=points+? WHERE player=?',(sum(m['scores']),key))
 
 def leaderboard(d):
     key=identity(d)
+    if store is not None:
+        return store.leaderboard(key)
     with database() as db:
-        rows=db.execute("""SELECT COALESCE(names.nickname,'Player'),points,totals.player IS ?,
+        rows=db.execute("""SELECT COALESCE(names.nickname,'Player'),points,totals.player = ?,
           rank() OVER (ORDER BY points DESC) FROM totals LEFT JOIN names USING(player)
           ORDER BY points DESC,alias""",(key,))
         top=[];me=None
@@ -59,11 +75,17 @@ def leaderboard(d):
 
 def equip(m,k,d):
     tickets=d.get('tickets')
-    if not isinstance(tickets,dict):return
+    if not isinstance(tickets,dict) or not tickets:return
+    if store is not None:
+        for kind in ('steal','dip'):
+            t=tickets.get(kind)
+            if isinstance(t,str) and re.fullmatch('[a-f0-9]{48}',t) and store.consume(m['id'],k,kind,t):
+                m['stock'][k][kind]=1
+        return
     with database() as db:
         for kind in ('steal','dip'):
             t=tickets.get(kind)
-            if isinstance(t,str) and re.fullmatch('[a-f0-9]{48}',t) and db.execute('INSERT OR IGNORE INTO consumed VALUES (?)',(t,)).rowcount:
+            if isinstance(t,str) and re.fullmatch('[a-f0-9]{48}',t) and db.execute('INSERT INTO consumed VALUES (?) ON CONFLICT DO NOTHING',(t,)).rowcount:
                 m['stock'][k][kind]=1
 
 def create(a,b=None):
@@ -128,6 +150,7 @@ def view(m,p):
 
 def handle(d):
     action=d.get('action'); p=d.get('token')
+    if action=='wake':return {'ok':True}
     if action in ('join','leaderboard','rename'):name=sync_name(d)
     if action=='rename':return dict(ok=bool(name))
     if action=='leaderboard':return leaderboard(d)
