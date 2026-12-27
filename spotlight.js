@@ -10,8 +10,9 @@ const Studio=(()=>{
  };
  const money=n=>'$'+n.toLocaleString('en-US');
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('still');
- const cup=()=>{const img=make('img','trophy');img.src='media/cup.svg';img.alt='';return img};
+ const cup=()=>{const img=make('img','trophy');img.src='cup.svg';img.alt='';return img};
  const icons={
+   privacy:'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Z M8 12l3 3 5-6',
    lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
    home:'M2 11L12 3l10 8M5 9v12h5v-7h4v7h5V9',
    replay:'M4 11a8 8 0 1 1 2 7M4 4v7h7',
@@ -45,6 +46,51 @@ const Studio=(()=>{
    btn.dataset.symbol=key;
    btn.prepend(icon(key));
  }
+ function closePolicy(){
+   const dialog=$('#privacy-sheet[open]');
+   if(!dialog)return false;
+   dialog.close();
+   dialog.remove();
+   return true;
+ }
+ async function showPolicy(){
+   if($('#privacy-sheet'))return;
+   const dialog=make('dialog','policy-sheet');
+   dialog.id='privacy-sheet';
+   dialog.setAttribute('aria-labelledby','policy-title');
+   const head=make('div','policy-heading'),title=make('h2','','Privacy policy');
+   title.id='policy-title';
+   const close=make('button','small-button','Close');
+   close.type='button';
+   close.onclick=closePolicy;
+   head.append(icon('privacy'),title,close);
+   const body=make('div','policy-body','Loading policy…');
+   body.tabIndex=0;
+   dialog.append(head);
+   if(document.body.dataset.matchView==='game'){
+     dialog.append(make('p','policy-notice','Your match and timer continue while you read.'));
+   }
+   dialog.append(body);
+   dialog.addEventListener('keydown',e=>{
+     e.stopPropagation();
+     if(e.key==='Escape'){e.preventDefault();closePolicy()}
+   });
+   dialog.oncancel=e=>{e.preventDefault();closePolicy()};
+   dialog.onclose=()=>dialog.remove();
+   document.body.append(dialog);
+   dialog.showModal();
+   close.focus();
+   try{
+     const res=await fetch('privacy.html');
+     if(!res.ok)throw Error();
+     const policy=new DOMParser().parseFromString(await res.text(),'text/html');
+     const parts=policy.querySelectorAll('main > strong, main > small, main > h2, main > p');
+     if(!parts.length)throw Error();
+     body.replaceChildren(...Array.from(parts,el=>make(el.localName,'',el.textContent)));
+   }catch{
+     body.textContent='Could not open the policy. Close this window and try again.';
+   }
+ }
  function init(){
    const bar=$('.studio-header');
    if(!bar)return;
@@ -58,7 +104,14 @@ const Studio=(()=>{
      motion.setAttribute('aria-pressed',String(off));
    }
    motion.onclick=()=>{localStorage.setItem('billionaire.motion',document.body.classList.contains('still')?'on':'off');refresh()};
-   refresh();$('.header-end').append(motion);
+   const privacy=make('button','motion small-button policy-shortcut');
+   privacy.type='button';
+   privacy.title='Privacy policy';
+   privacy.setAttribute('aria-label','Privacy policy');
+   privacy.setAttribute('aria-haspopup','dialog');
+   privacy.append(icon('privacy'),make('span','','Privacy'));
+   privacy.onclick=showPolicy;
+   refresh();$('.header-end').append(motion,privacy);
    const style=make('style');
    style.textContent='body.still *,body.still *::before,body.still *::after{animation:none!important;transition:none!important}';
    document.head.append(style);
@@ -76,7 +129,7 @@ const Studio=(()=>{
    left.prepend(eyebrow);
    const rules=make('button','rules','How to play');rules.prepend(icon('help'));
    rules.onclick=()=>modal('How to play','Race through 15 questions. Pick an answer and lock it in. A correct first lock wins the round. A wrong one gives your opponent the points. The clock keeps running during lifelines. The winner takes both scores. Quitting forfeits the match.',[['Got it',()=>{}]]);
-   const privacy=make("button","rules","Privacy policy");privacy.style.marginLeft="8px";privacy.onclick=()=>location.href="privacy.html";left.append(rules,privacy);
+   const privacy=make("button","rules","Privacy policy");privacy.style.marginLeft="8px";privacy.onclick=showPolicy;left.append(rules,privacy);
    const plinth=make('div','plinth'),orbit=make('div','orbit'),object=make('div','prize');
    object.append(cup());
    for(let i=0;i<4;i++)object.append(make('i','glint'));
@@ -277,6 +330,7 @@ const Studio=(()=>{
    }
  }
  function back(){
+   if(closePolicy())return true;
    const dialog=$('.game-modal');
    if(dialog){
      const cancel=Array.from(dialog.querySelectorAll('button')).find(b=>['Cancel','Keep playing','Return to question','Got it','Home Page','Close'].includes(b.textContent));
@@ -303,5 +357,5 @@ const Studio=(()=>{
  });
  init();
  window.addEventListener('DOMContentLoaded',records);
- return {stage,track,capture,update,results,review,decorate};
+ return {stage,closePolicy,track,capture,update,results,review,decorate};
 })();

@@ -6,6 +6,18 @@ window.onlineGame=({money,shuffle,friendAdvice,expertAdvice,pollPercent,videoInt
  const lobby=node('section',undefined,'online-lobby'), status=node('p','Virtual points only');
  lobby.setAttribute('aria-label','Online matchmaking'); status.setAttribute('role','status');
  const configuredOrigin=String(window.MATCH_ORIGIN||get('onlineServer','')||'').trim();
+ // A single request on entry gives a sleeping service a head start.
+ // No player ID, no queue registration and no periodic keep-alive.
+ if(configuredOrigin && !location.search.includes('queue=1')){
+   try{
+     const host=new URL(configuredOrigin);
+     if(host.protocol==='https:'){
+       const wake=new AbortController(),end=setTimeout(()=>wake.abort(),75000);
+       fetch(host.origin+'/api/multiplayer',{method:'POST',headers:{'Content-Type':'application/json'},
+         body:JSON.stringify({action:'wake'}),signal:wake.signal}).catch(()=>{}).finally(()=>clearTimeout(end));
+     }
+   }catch{}
+ }
  let local=null,tickets={};
  const slot=node('div',undefined,'queue-slot'), controls=node('div',undefined,'queue-controls');
  const clock=node('output','00:00');clock.setAttribute('aria-label','Time in queue');clock.setAttribute('role','timer');
@@ -32,6 +44,7 @@ window.onlineGame=({money,shuffle,friendAdvice,expertAdvice,pollPercent,videoInt
    onNetwork:ok=>{status.textContent=ok?'Searching for an opponent…':'Online server unavailable. Queue is still active.'},
    onIdle:()=>{lobby.classList.remove("searching");join.hidden=false;controls.hidden=true;status.textContent='Virtual points only';join.focus()},
    onMatch:(key,snapshot)=>{
+     Studio.closePolicy();
      started=true;slot.hidden=true;token=key;
      const wallet=get('profile',profile);
      tickets=wallet.extras||{};

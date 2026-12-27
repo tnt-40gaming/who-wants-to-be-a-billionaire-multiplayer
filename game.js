@@ -40,7 +40,7 @@ function ladder(el){el.replaceChildren();money.forEach((v,i)=>{let row=node('div
 function finish(reason){if(run.status!=='playing')return;run.status=reason;run.payout=run.mode==='custom'?0:reason==='wrong'||reason==='timeout'?safe():earned();run.phase='finished';save();settlePayout(run);const destination=reason==='win'&&run.i===15&&run.mode!=='custom'?'victory':'result';if(currentCue&&!currentCue.paused&&!currentCue.ended){let moved=false;const move=()=>{if(!moved){moved=true;go(destination)}};currentCue.addEventListener('ended',move,{once:true});setTimeout(move,5500);return}go(reason==='win'&&run.i===15&&run.mode!=='custom'?'victory':'result')}
 function beep(freq=440){if(!profile.sound)return;try{let a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.07,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.22);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.23);o.onended=()=>a.close()}catch{}}
 const cues={start:'start',correct:'correct',wrong:'wrong',victory:'victory'};let currentCue=null;
-function playCue(name){if(!profile.sound)return Promise.resolve(false);if(currentCue){currentCue.pause();currentCue=null}let a=new Audio('sounds/'+cues[name]+'.wav');currentCue=a;a.volume=.72;return a.play().then(()=>true).catch(()=>false)}
+function playCue(name){if(!profile.sound)return Promise.resolve(false);if(currentCue){currentCue.pause();currentCue=null}let a=new Audio(''+cues[name]+'.wav');currentCue=a;a.volume=.72;return a.play().then(()=>true).catch(()=>false)}
 // Play the supplied opening film instead of the old intro audio cue.
 function videoIntro(onDone){
  if(currentCue){currentCue.pause();currentCue=null}
@@ -49,7 +49,7 @@ function videoIntro(onDone){
  document.body.classList.add('music-locked','intro-locked','video-intro-active');
  const screen=node('div',undefined,'video-intro-screen'),video=node('video');
  screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');screen.setAttribute('aria-label','Game opening video');
- video.src='media/intro.mp4';video.preload='auto';video.playsInline=true;video.controls=false;video.disablePictureInPicture=true;video.disableRemotePlayback=true;video.muted=!profile.sound;video.volume=1;
+ video.src='intro.mp4';video.preload='auto';video.playsInline=true;video.controls=false;video.disablePictureInPicture=true;video.disableRemotePlayback=true;video.muted=!profile.sound;video.volume=1;
  screen.append(video);document.body.append(screen);
  let recovery=null,ended=false,starting=false;
  const block=e=>{if(!recovery||!recovery.contains(e.target)){e.preventDefault();e.stopImmediatePropagation()}};
@@ -70,7 +70,7 @@ function musicGate(name,label,onDone){
  old.forEach(([el])=>el.inert=true);
  document.body.classList.add('music-locked');
  if(name==='start')document.body.classList.add('intro-locked');
- let recovery=null,ended=false,started=false,a=new Audio('sounds/'+cues[name]+'.wav');currentCue=a;a.volume=.72;
+ let recovery=null,ended=false,started=false,a=new Audio(''+cues[name]+'.wav');currentCue=a;a.volume=.72;
  const block=e=>{if(!recovery||!recovery.contains(e.target)){e.preventDefault();e.stopImmediatePropagation()}};
  document.addEventListener('click',block,true);document.addEventListener('keydown',block,true);
  function clearRecovery(){recovery?.remove();recovery=null}
