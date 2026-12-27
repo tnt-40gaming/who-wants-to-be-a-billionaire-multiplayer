@@ -1,0 +1,13 @@
+<!-- Add these lines inside <head> of online.html (and optionally ladder.html, vault.html, ranks.html) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070D20">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", {
+        scope: "/who-wants-to-be-a-billionaire-multiplayer/"
+      });
+    });
+  }
+</script>
