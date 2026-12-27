@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
+<defs>
+<linearGradient id="metal">
+<stop stop-color="#9c4c0e"/><stop offset=".035" stop-color="#fff5ac"/><stop offset=".12" stop-color="#e39827"/><stop offset=".19" stop-color="#ffcd54"/><stop offset=".29" stop-color="#fffaca"/><stop offset=".39" stop-color="#ffdc73"/><stop offset=".58" stop-color="#e89119"/><stop offset=".72" stop-color="#a54b08"/><stop offset=".83" stop-color="#ffc23e"/><stop offset=".92" stop-color="#ffec85"/><stop offset=".98" stop-color="#994815"/><stop offset="1" stop-color="#ffe466"/></linearGradient>
+<linearGradient id="edge" x2=".12" y2="1"><stop stop-color="#ffffd7"/><stop offset=".24" stop-color="#ffcf59"/><stop offset=".48" stop-color="#cc7313"/><stop offset=".77" stop-color="#8a3a04"/><stop offset="1" stop-color="#ffcc55"/></linearGradient>
+<linearGradient id="enamel"><stop stop-color="#060d24"/><stop offset=".24" stop-color="#233865"/><stop offset=".57" stop-color="#0a1633"/><stop offset=".9" stop-color="#030920"/><stop offset="1" stop-color="#274166"/></linearGradient>
+<radialGradient id="face" cx=".32" cy=".18" r=".75"><stop stop-color="#324b79"/><stop offset="1" stop-color="#080f27"/></radialGradient>
+<path id="handle" d="M142 113 C101 67 45 74 51 125 C56 175 133 197 163 241 C180 267 140 278 139 251" fill="none"/>
+<g id="arm">
+<use xlink:href="#handle" stroke="#78410c" stroke-width="25"/><use xlink:href="#handle" stroke="url(#metal)" stroke-width="22"/><use xlink:href="#handle" stroke="url(#edge)" stroke-width="13"/><use xlink:href="#handle" stroke="#fff1a3" stroke-width="3" transform="translate(0 -6)"/>
+<circle cx="139" cy="249" r="10" fill="url(#metal)"/>
+</g>
+<path id="leaf" d="M0 0Q-15 -4 -16 -21 Q-3 -17 0 0M1 -2 Q-1 -17 10 -22 Q12 -11 1 -2" fill="url(#metal)"/>
+<g id="branch"><path d="M230 217 Q174 202 189 146" stroke="#ffce59" stroke-width="2" fill="none"/><use xlink:href="#leaf" transform="translate(224 215) rotate(-61) scale(.8)"/><use xlink:href="#leaf" transform="translate(208 207) rotate(-45) scale(.78)"/><use xlink:href="#leaf" transform="translate(196 196) rotate(-28) scale(.74)"/><use xlink:href="#leaf" transform="translate(189 182) rotate(-12) scale(.68)"/><use xlink:href="#leaf" transform="translate(186 168) rotate(4) scale(.65)"/><use xlink:href="#leaf" transform="translate(188 154) rotate(23) scale(.55)"/></g>
+</defs>
+<g stroke-linejoin="round">
+<use xlink:href="#arm"/><use xlink:href="#arm" transform="translate(500) scale(-1 1)"/>
+<g fill="url(#metal)" stroke="#874810" stroke-width="2">
+<path d="M197 273 Q248 343 173 383 L327 383 Q252 343 303 273Z"/>
+<ellipse cx="250" cy="308" rx="42" ry="11"/><rect x="211" y="320" width="78" height="12" rx="6"/>
+<path d="M110 65 Q121 279 250 302 Q379 279 390 65Z"/>
+<path d="M101 63Q250 40 399 63L394 83 Q250 104 106 83Z"/>
+</g>
+<ellipse cx="250" cy="62" rx="149" ry="14" fill="url(#edge)" stroke="#ffec9d" stroke-width="3"/>
+<path d="M116 92 Q250 111 384 92 M153 220 Q250 268 347 220" stroke="#92420d" stroke-width="4" fill="none"/>
+<path d="M116 95 Q250 114 384 95 M155 225 Q250 273 345 225" stroke="#ffed99" stroke-width="3" fill="none"/>
+<path d="M119 99 Q135 209 199 263 Q158 200 161 104Z" fill="#fffcdc" opacity=".34"/>
+<path d="M165 236 Q238 266 337 234 Q283 293 250 295 Q208 283 165 236Z" fill="url(#edge)" opacity=".62"/>
+<circle cx="250" cy="172" r="58" fill="url(#edge)" stroke="#ffe782" stroke-width="2"/>
+<circle cx="250" cy="172" r="51" fill="url(#face)" stroke="url(#metal)" stroke-width="6"/>
+<circle cx="250" cy="172" r="44" fill="none" stroke="#ffd374" stroke-dasharray="1 4" stroke-width="2"/>
+<path d="M226 145H252Q275 145 275 158 Q275 168 260 170 Q279 172 279 184 Q279 199 254 199 H226V195L234 193V151L226 149ZM247 151V168H252Q262 168 262 159Q262 151 252 151ZM247 174V193H254Q265 193 265 184Q265 174 253 174Z" fill="url(#metal)" fill-rule="evenodd"/>
+<use xlink:href="#branch"/><use xlink:href="#branch" transform="translate(500) scale(-1 1)"/>
+<path d="M156 383Q250 364 344 383L358 445Q250 472 142 445Z" fill="url(#enamel)" stroke="url(#metal)" stroke-width="4"/>
+<path d="M144 436Q250 455 356 436L368 448V457Q250 482 132 457V448Z" fill="url(#metal)"/>
+<path d="M134 449Q250 472 366 449" stroke="#6a360e" stroke-width="4" fill="none"/>
+<rect x="156" y="374" width="188" height="14" rx="6" fill="url(#metal)"/>
+<rect x="187" y="395" width="126" height="41" rx="5" fill="url(#metal)"/>
+<rect x="191" y="399" width="118" height="33" rx="3" fill="none" stroke="#95520e"/>
+<path id="star" d="M250 402L254 411L264 412L256 419L258 429L250 423L242 429L244 419L236 412L246 411Z" fill="#56290a"/>
+<use xlink:href="#star" transform="translate(40 146) scale(.65)"/><use xlink:href="#star" transform="translate(135 146) scale(.65)"/>
+</g></svg>

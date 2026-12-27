@@ -1,3 +1,5 @@
+**Already connected** — https://who-wants-to-be-a-billionaire-multiplayer.onrender.com is configured for Android. These instructions are for redeployment or changing services. Browser builds use the website origin by default.
+
 # Render Free • Who Wants TO BE a BILLIONAIRE - Multiplayer version
 
 ## Deploy the server

@@ -1,0 +1,9 @@
+Lock in — Japan is selected for the Mount Fuji question. The player scores, timer, four lifelines and prize ladder are visible.
+Poll — Four bars show the simulated audience vote for answers A to D.
+Fifty fifty — A riddle about a plate with two options dimmed after the 50:50 lifeline.
+Lobby — A gold trophy stands beside the Play Online button, instructions and privacy link.
+Vault — The Vault shows virtual points, nickname settings and the four standard lifelines.
+Ladder — Fifteen question values and the combined number of virtual points through the final round.
+Riddle — Both players start at zero with four possible answers to a riddle.
+Feature graphic — A gold trophy on a dark blue game stage beside the multiplayer game title.
+Icon — A four-point gold star inside a blue circle with a gold rim.
