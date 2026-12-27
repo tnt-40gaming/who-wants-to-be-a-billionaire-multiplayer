@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Who Wants TO BE a BILLIONAIRE - Multiplayer version",
+  "short_name": "Billionaire",
+  "description": "Race through 15 trivia questions against a rival, use lifelines and climb the leaderboard. All points are virtual.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./online.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070D20",
+  "theme_color": "#07142D",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Play Online", "url": "./online.html"},
+    {"name": "Vault & Lifelines", "url": "./vault.html"},
+    {"name": "Leaderboard", "url": "./ranks.html"},
+    {"name": "Privacy Policy", "url": "./privacy.html"}
+  ],
+  "screenshots": [
+    {"src": "./screenshots/quiz.png", "sizes": "2400x2400", "type": "image/png", "label": "Choose an answer and use your lifelines"},
+    {"src": "./screenshots/match.png", "sizes": "2160x1620", "type": "image/png", "form_factor": "wide", "label": "Head-to-head match with both scores and the question ladder"}
+  ]
+}
